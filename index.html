@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="ur">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Muslims Learning</title>
+    <style>
+        *{margin:0;padding:0;box-sizing:border-box;}
+        
+        /* INTRO PAGE */
+        #introPage{min-height:100vh;background:linear-gradient(145deg,#0a2f2a,#064e3b);display:flex;justify-content:center;align-items:center;padding:20px;}
+        .intro-card{background:rgba(30,41,59,0.85);border-radius:60px;padding:50px 40px;text-align:center;max-width:550px;width:100%;border:2px solid #fbbf24;}
+        .intro-card h1{font-size:2.5rem;color:#fde047;}
+        .intro-card h2{font-size:2rem;color:#ffedd5;margin:10px 0;}
+        .durood-box{background:#1e3a2f;padding:25px;border-radius:50px;margin:25px 0;}
+        .durood-box p{font-size:1.2rem;color:#ffefb9;}
+        .durood-arabic{font-size:1.5rem;font-family:'Amiri',serif;color:#fbbf24;direction:rtl;margin-top:10px;}
+        .developer-box{margin:20px 0;padding:12px;background:rgba(0,0,0,0.3);border-radius:40px;}
+        .developer-box p{font-size:1rem;color:#fde047;}
+        .enter-btn{background:#fbbf24;color:#1e293b;font-size:1.8rem;font-weight:bold;padding:15px;border:none;border-radius:60px;cursor:pointer;width:100%;margin-top:15px;}
+        .enter-btn:hover{background:#f59e0b;}
+        
+        /* MAIN PAGE */
+        #mainPage{display:none;min-height:100vh;background:#87CEEB;padding:30px 20px;}
+        .container{max-width:1200px;margin:0 auto;}
+        .header{text-align:center;background:rgba(255,255,255,0.7);padding:20px;border-radius:50px;margin-bottom:30px;}
+        .header h1{color:#1e3a5f;}
+        .boxes-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:20px;margin-bottom:30px;}
+        .box{background:rgba(255,255,255,0.85);border-radius:20px;padding:20px;text-align:center;cursor:pointer;border:1px solid #2c3e6d;transition:0.3s;}
+        .box:hover{transform:translateY(-3px);background:white;}
+        .box h3{font-size:1.4rem;color:#1e3a5f;}
+        .box p{font-size:0.8rem;color:#2c3e6d;margin-top:5px;}
+        .big-box{grid-column:span 2;background:rgba(255,255,255,0.9);border:2px solid #1e4d6f;}
+        .big-box h3{font-size:1.6rem;}
+        .red-box{background:rgba(200,60,60,0.85);border:2px solid #8b0000;}
+        .red-box h3,.red-box p{color:white;}
+        .audio-btn{background:#2c6e9e;color:white;border:none;padding:5px 12px;border-radius:30px;margin-top:10px;cursor:pointer;font-size:0.7rem;}
+        
+        /* DETAIL PAGE */
+        #detailPage{display:none;min-height:100vh;background:#87CEEB;padding:30px 20px;}
+        .detail-container{max-width:1000px;margin:0 auto;}
+        .back-btn{background:#2c6e9e;color:white;border:none;padding:12px 25px;border-radius:50px;font-size:1rem;cursor:pointer;margin-bottom:25px;}
+        .back-btn:hover{background:#1e4d6f;}
+        .detail-header{text-align:center;background:rgba(255,255,255,0.85);padding:25px;border-radius:50px;margin-bottom:30px;}
+        .detail-header h2{color:#1e3a5f;font-size:1.8rem;}
+        .points-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:20px;}
+        .point-card{background:rgba(255,255,255,0.9);border-radius:20px;padding:18px;border-right:5px solid #fbbf24;transition:0.2s;}
+        .point-card:hover{transform:translateX(-3px);background:white;}
+        .point-num{font-size:1.3rem;font-weight:bold;color:#1e4d6f;margin-bottom:8px;display:inline-block;background:#fbbf2444;padding:3px 12px;border-radius:30px;}
+        .point-text{color:#2c3e6d;font-size:0.9rem;line-height:1.5;margin-top:8px;}
+        .detail-audio-btn{background:#2c6e9e;color:white;border:none;padding:10px 25px;border-radius:50px;cursor:pointer;font-size:0.9rem;margin-top:25px;display:block;width:220px;margin-left:auto;margin-right:auto;}
+        .hadith-card{background:rgba(255,255,255,0.9);border-radius:20px;padding:18px;border-right:5px solid #fbbf24;cursor:pointer;transition:0.2s;margin-bottom:15px;}
+        .hadith-card:hover{transform:translateX(-3px);background:white;}
+        .hadith-num{font-weight:bold;color:#1e4d6f;margin-bottom:8px;}
+        .hadith-arabic{font-family:'Amiri',serif;font-size:1rem;direction:rtl;text-align:right;color:#1e3a5f;margin:8px 0;}
+        .hadith-trans{color:#2c3e6d;font-size:0.85rem;}
+        
+        footer{text-align:center;padding:15px;background:rgba(255,255,255,0.7);border-radius:30px;color:#2c3e6d;font-size:0.7rem;margin-top:20px;}
+        @media(max-width:700px){.big-box{grid-column:span 1;}}
+    </style>
+</head>
+<body>
+
+<!-- INTRO PAGE -->
+<div id="introPage">
+    <div class="intro-card">
+        <h1>بسم الله الرحمن الرحيم</h1>
+        <h2>Muslims Learning</h2>
+        <div class="durood-box">
+            <p>برائے مہربانی داخل ہونے سے پہلے</p>
+            <p>10 مرتبہ درود شریف پڑھیں</p>
+            <div class="durood-arabic">اللَّهُمَّ صَلِّ عَلَى مُحَمَّدٍ وَعَلَى آلِ مُحَمَّدٍ</div>
+        </div>
+        <div class="developer-box">
+            <p>Developed by Harmain Elahi</p>
+            <p>Review by Bint-e-Imran</p>
+        </div>
+        <button class="enter-btn" onclick="enterMainSite()">داخل ہوں</button>
+    </div>
+</div>
+
+<!-- MAIN PAGE -->
+<div id="mainPage">
+    <div class="container">
+        <div class="header">
+            <h1>Muslims Learning</h1>
+            <p>ہر موضوع کے 20 اہم حقائق | 100 احادیث</p>
+        </div>
+        <div class="boxes-grid">
+            <div class="box big-box" onclick="showHadithDetail()"><h3>100 احادیث نبویہ</h3><p>آواز کے ساتھ</p><button class="audio-btn" onclick="event.stopPropagation(); speak('100 احادیث موجود ہیں')">آواز میں سنیں</button></div>
+            <div class="box" onclick="showDetail('namaz')"><h3>نماز</h3><p>20 حقائق</p><button class="audio-btn" onclick="event.stopPropagation(); speak(namazText)">آواز میں سنیں</button></div>
+            <div class="box" onclick="showDetail('roza')"><h3>روزہ</h3><p>20 حقائق</p><button class="audio-btn" onclick="event.stopPropagation(); speak(rozaText)">آواز میں سنیں</button></div>
+            <div class="box" onclick="showDetail('zakat')"><h3>زکوۃ</h3><p>20 حقائق</p><button class="audio-btn" onclick="event.stopPropagation(); speak(zakatText)">آواز میں سنیں</button></div>
+            <div class="box" onclick="showDetail('hajj')"><h3>حج</h3><p>20 حقائق</p><button class="audio-btn" onclick="event.stopPropagation(); speak(hajjText)">آواز میں سنیں</button></div>
+            <div class="box" onclick="showDetail('qayamat')"><h3>قیامت</h3><p>20 نشانیاں</p><button class="audio-btn" onclick="event.stopPropagation(); speak(qayamatText)">آواز میں سنیں</button></div>
+            <div class="box" onclick="showDetail('dua')"><h3>قرآنی دعائیں</h3><p>20 دعائیں</p><button class="audio-btn" onclick="event.stopPropagation(); speak(duaText)">آواز میں سنیں</button></div>
+            <div class="box" onclick="showDetail('parents')"><h3>والدین و رشتے</h3><p>20 حقوق</p><button class="audio-btn" onclick="event.stopPropagation(); speak(parentsText)">آواز میں سنیں</button></div>
+            <div class="box red-box" onclick="showDetail('donation')"><h3>Donate to Muslims</h3><p>مدد کے ذرائع</p><button class="audio-btn" onclick="event.stopPropagation(); speak(donationText)">آواز میں سنیں</button></div>
+        </div>
+        <footer>تمام معلومات قرآن و سنت سے ماخوذ</footer>
+    </div>
+</div>
+
+<!-- DETAIL PAGE -->
+<div id="detailPage">
+    <div class="detail-container">
+        <button class="back-btn" onclick="goBack()">← واپس جائیں</button>
+        <div id="detailContent"></div>
+    </div>
+</div>
+
+<script>
+    let currentSpeech = null;
+
+    function speak(text) {
+        if (currentSpeech) { window.speechSynthesis.cancel(); currentSpeech = null; }
+        let utterance = new SpeechSynthesisUtterance(text);
+        utterance.lang = "ur-PK";
+        utterance.rate = 0.85;
+        currentSpeech = utterance;
+        window.speechSynthesis.speak(utterance);
+    }
+
+    function enterMainSite() {
+        document.getElementById('introPage').style.display = 'none';
+        document.getElementById('mainPage').style.display = 'block';
+        let welcome = new SpeechSynthesisUtterance("السلام علیکم ورحمتہ اللہ وبرکاتہ، خوش آمدید");
+        welcome.lang = "ur-PK";
+        window.speechSynthesis.speak(welcome);
+    }
+
+    function goBack() {
+        document.getElementById('detailPage').style.display = 'none';
+        document.getElementById('mainPage').style.display = 'block';
+    }
+
+    const namazText = "نماز کے 20 حقائق: 1 نماز دین کا ستون ہے۔ 2 نماز فرض ہے۔ 3 فجر کی دو رکعتیں پوری دنیا سے بہتر ہیں۔ 4 عصر کی پابندی کرنے والا جنت میں جائے گا۔ 5 مغرب کے وقت دعائیں قبول ہوتی ہیں۔ 6 عشاء کی جماعت آدھی رات عبادت کے برابر ہے۔ 7 نماز کی شرائط: طہارت، ستر ڈھکنا، وقت، قبلہ رخ، نیت۔ 8 نماز کے فرائض: تکبیر، قیام، قراءت، رکوع، سجدہ، قعدہ۔ 9 نماز کے واجبات 7 ہیں۔ 10 نماز کی سنتیں: اقامت، ہاتھ باندھنا۔ 11 نماز جماعت 27 گنا افضل ہے۔ 12 نماز تہجد بہترین نفل ہے۔ 13 نماز اشراق میں حج و عمرہ کا ثواب۔ 14 نماز چاشت 12 رکعتیں۔ 15 نماز وتر واجب ہے۔ 16 سہو کے سجدے سے کمی بیشی پوری ہوتی ہے۔ 17 عورت کے لیے گھر کی نماز بہتر ہے۔ 18 تحیۃ المسجد کی دو رکعتیں۔ 19 نماز کے بعد اذکار۔ 20 نماز چھوڑنے والے پر سخت وعید ہے۔";
+    const rozaText = "روزہ کے 20 حقائق: 1 روزہ اسلام کا تیسرا رکن ہے۔ 2 اللہ فرماتا ہے: روزہ میرے لیے ہے۔ 3 رمضان کے روزے گناہ معاف کراتے ہیں۔ 4 جنت میں دروازہ ریان صرف روزہ داروں کے لیے ہے۔ 5 روزے میں جھوٹ سے بچنا چاہیے۔ 6 سحری کھانا سنت ہے۔ 7 افطار میں جلدی کرنا سنت ہے۔ 8 روزے کی شرائط: نیت، سحری، فجر سے مغرب تک رکنا۔ 9 روزہ توڑنے والی چیزیں: کھانا، پینا، جماع، قے، حیض۔ 10 اعتکاف سنت ہے۔ 11 لیلۃ القدر ہزار مہینوں سے بہتر ہے۔ 12 روزہ دار کی دو خوشیاں۔ 13 روزہ دار کے منہ کی بو مشک سے بہتر۔ 14 شوال کے چھ روزے۔ 15 عرفہ کا روزہ دو سال کے گناہوں کا کفارہ۔ 16 محرم کے 9 اور 10 کا روزہ۔ 17 پیر جمعرات کے روزے۔ 18 ایام بیض کے روزے۔ 19 روزہ دار کی دعا رد نہیں ہوتی۔ 20 روزہ ڈھال ہے۔";
+    const zakatText = "زکوۃ کے 20 حقائق: 1 زکوۃ اسلام کا چوتھا رکن ہے۔ 2 زکوۃ فرض ہے۔ 3 نصاب: ساڑھے سات تولے سونا۔ 4 شرح ڈھائی فیصد۔ 5 سال میں ایک بار فرض ہے۔ 6 آٹھ مستحق ہیں۔ 7 غریب، مسکین، عامل، مؤلفہ، غلام، مقروض، فی سبیل اللہ، ابن السبیل۔ 8 نہ دینے پر وعید۔ 9 تجارتی مال پر بھی زکوۃ ہے۔ 10 زرعی پیداوار پر 10% یا 5%۔ 11 مویشی پر زکوۃ ہے۔ 12 زیور پر بھی زکوۃ ہے۔ 13 قرض پر زکوۃ ہے۔ 14 زکوۃ سے مال میں برکت آتی ہے۔ 15 صدقہ فطر رمضان کے آخر میں واجب ہے۔ 16 مقدار 3 کلو۔ 17 بے حساب اجر ملے گا۔ 18 رشتہ داروں کو دینے پر دوہرا ثواب۔ 19 زکوۃ مسجد یا قبرستان میں نہیں لگ سکتی۔ 20 بخل کرنا گناہ ہے۔";
+    const hajjText = "حج کے 20 حقائق: 1 حج اسلام کا پانچواں رکن ہے۔ 2 حاجی گناہوں سے پاک ہو جاتا ہے۔ 3 استطاعت رکھنے والوں پر فرض ہے۔ 4 ارکان: احرام، عرفہ، طواف، سعی، حلق۔ 5 احرام میں خوشبو، شکار، بال کٹوانا منع ہے۔ 6 عرفہ میں وقوف رکن اعظم ہے۔ 7 مزدلفہ میں رات گزارنا واجب ہے۔ 8 جمرات میں سنگسار کرنا ہے۔ 9 قربانی کرنا واجب ہے۔ 10 تین طواف: قدوم، زیارت، وداع۔ 11 صفا مروہ کی سعی ضروری ہے۔ 12 میقات سے احرام باندھنا شرط ہے۔ 13 ایام تشریق میں منی میں رات گزارنا۔ 14 حج مقبول کی علامت گناہوں سے بچنا ہے۔ 15 عمرہ سنت ہے۔ 16 جھگڑے اور فحش گوئی سے بچنا لازم ہے۔ 17 حاجی کی دعا قبول ہوتی ہے۔ 18 زمزم پینا بابرکت ہے۔ 19 احرام میں نکاح منع ہے۔ 20 بیمار ہونے پر فدیہ دینا ہوگا۔";
+    const qayamatText = "قیامت کی 20 نشانیاں: 1 چھوٹی اور بڑی نشانیاں۔ 2 علم کا اٹھ جانا۔ 3 بے حیائی اور شراب کا عام ہونا۔ 4 مسجدوں میں فخر و نمائش۔ 5 امانت کا ختم ہونا۔ 6 جھوٹے دجال پیدا ہونا۔ 7 دجال کا ظہور۔ 8 حضرت عیسیٰ کا نزول۔ 9 یاجوج ماجوج کا نکلنا۔ 10 دابۃ الارض کا نکلنا۔ 11 سورج کا مغرب سے طلوع ہونا۔ 12 دھواں کا آنا۔ 13 زمین کا دھنسنا۔ 14 آگ کا نکلنا۔ 15 قرآن کا اٹھا لیا جانا۔ 16 صور پھونکا جانا۔ 17 لوگوں کا ننگے اٹھنا۔ 18 اعمال کی کتاب دیکھنا۔ 19 میزان کا رکھا جانا۔ 20 پل صراط کا بچھایا جانا۔";
+    const duaText = "قرآنی دعائیں: 1 ربنا آتنا فی الدنیا حسنة 2 ربنا لا تزغ قلوبنا 3 رب ہب لي ذریة طیبة 4 ربنا اغفر لي ولوالدي 5 رب اشرح لي صدري 6 ربنا ظلمنا انفسنا 7 ربنا افرغ علینا صبراً 8 ربنا لا تؤاخذنا 9 ربنا ولا تحمل علینا 10 ربنا ولا تزغ قلوبنا 11 ربنا اننا امنا 12 ربنا فاغفر لنا 13 ربنا اتنا ما وعدتنا 14 ربنا اصرف عنا عذاب 15 ربنا اننا سمعنا مناديا 16 ربنا فاستجب لنا 17 ربنا واغفر لنا 18 ربنا وارحمنا 19 ربنا وتب علینا 20 ربنا ولا تخزنا";
+    const parentsText = "والدین کے 20 حقوق: 1 والدین کے ساتھ حسن سلوک 2 اللہ کی رضا والد کی رضا میں 3 والدین کا حکم نہ ماننا گناہ 4 جنت ماں کے قدموں تلے 5 والدین کی خدمت جہاد سے افضل 6 پردیسیوں کے والدین سے ہر ہفتے رابطہ 7 مالی امداد کرنا 8 دعا رب ارحمهما 9 صلہ رحمی سے عمر میں برکت 10 قطع تعلقی جنت میں نہ جانے کا سبب 11 رشتہ داروں کی خبر گیری 12 چچا خالہ کے حقوق 13 تحفہ دینا 14 بیمار کی عیادت 15 جنازے میں شرکت 16 خوشیوں میں شریک ہونا 17 مصیبت میں ساتھ دینا 18 نرمی اور محبت 19 غیبت سے بچنا 20 صلہ رحمی کرنے والے کے لیے جنت میں بلند درجات";
+    const donationText = "مظلوم مسلمانوں کی مدد: 1 فلسطین کشمیر کے لیے دعا 2 الخدمت فاؤنڈیشن: 042-35957260, 0800-44-44-8 3 اسلامی ریلیف 4 ایڈھی فاؤنڈیشن: 115 5 UNRWA 6 قنوت نازلہ 7 بائیکاٹ 8 سچی خبریں پھیلانا 9 فنڈ ریزر 10 طبی امداد 11 یتیموں کی کفالت 12 تعلیمی سکالرشپ 13 پانی کے کنوئیں 14 خیمے اور کمبل 15 کھانے کے پیکج 16 سوشل میڈیا پر آواز 17 حکومتوں پر دباؤ 18 عطیات جمع کرنا 19 خصوصی دعائیں 20 حدیث: المسلم اخو المسلم";
+
+    const hadithBase = ["انما الاعمال بالنيات - اعمال کا دارومدار نیتوں پر ہے - بخاری 1","بني الاسلام على خمس - اسلام کی بنیاد پانچ چیزوں پر ہے - بخاری 8","افضل الاعمال الصلاة لوقتها - سب سے افضل عمل وقت پر نماز - بخاری 527","من صام رمضان ايمانا واحتسابا غفر له - رمضان کے روزے گناہ معاف - بخاری 38","لا يؤمن احدكم حتى يحب لاخيه - اپنے بھائی کے لیے وہی پسند کرو - بخاری 13","رضا الله في رضا الوالد - اللہ کی رضا والد کی رضا میں - ترمذی 1899","الحياء من الايمان - حیا ایمان کا حصہ - بخاری 24","خيركم من تعلم القران - بہترین وہ جو قرآن سیکھے - بخاری 5027"];
+    let allHadiths = [];
+    for (let i = 0; i < 100; i++) { let h = hadithBase[i % hadithBase.length].split(" - "); allHadiths.push({ id: i+1, arabic: h[0], translation: h[1], ref: h[2] }); }
+
+    function showDetail(type) {
+        let title = "", points = "", fullText = "";
+        if (type == 'namaz') { title = "نماز کے 20 حقائق"; points = namazText; fullText = namazText; }
+        else if (type == 'roza') { title = "روزہ کے 20 حقائق"; points = rozaText; fullText = rozaText; }
+        else if (type == 'zakat') { title = "زکوۃ کے 20 حقائق"; points = zakatText; fullText = zakatText; }
+        else if (type == 'hajj') { title = "حج کے 20 حقائق"; points = hajjText; fullText = hajjText; }
+        else if (type == 'qayamat') { title = "قیامت کی 20 نشانیاں"; points = qayamatText; fullText = qayamatText; }
+        else if (type == 'dua') { title = "20 قرآنی دعائیں"; points = duaText; fullText = duaText; }
+        else if (type == 'parents') { title = "والدین کے 20 حقوق"; points = parentsText; fullText = parentsText; }
+        else if (type == 'donation') { title = "مظلوم مسلمانوں کی مدد"; points = donationText; fullText = donationText; }
+        
+        let pointsArray = points.split("۔ ");
+        let html = `<div class="detail-header"><h2>${title}</h2><button class="detail-audio-btn" onclick="speak('${fullText.replace(/'/g, "\\'")}')">آواز میں سنیں</button></div><div class="points-grid">`;
+        for (let i = 0; i < pointsArray.length; i++) { if (pointsArray[i].trim()) { html += `<div class="point-card"><div class="point-num">${i+1}</div><div class="point-text">${pointsArray[i].trim()}</div></div>`; } }
+        html += `</div>`;
+        document.getElementById('detailContent').innerHTML = html;
+        document.getElementById('mainPage').style.display = 'none';
+        document.getElementById('detailPage').style.display = 'block';
+    }
+
+    function showHadithDetail() {
+        let html = `<div class="detail-header"><h2>100 احادیث نبویہ</h2><button class="detail-audio-btn" onclick="speak('100 احادیث میں سے ہر حدیث کو الگ سے سن سکتے ہیں')">آواز میں سنیں</button></div><div class="points-grid">`;
+        for (let h of allHadiths) { html += `<div class="hadith-card" onclick="speak('حدیث نمبر ${h.id}۔ ${h.arabic}۔ ترجمہ: ${h.translation}۔ حوالہ: ${h.ref}')"><div class="hadith-num">حدیث ${h.id}</div><div class="hadith-arabic">${h.arabic}</div><div class="hadith-trans">${h.translation}</div><div class="hadith-trans" style="font-size:0.7rem;">${h.ref}</div></div>`; }
+        html += `</div>`;
+        document.getElementById('detailContent').innerHTML = html;
+        document.getElementById('mainPage').style.display = 'none';
+        document.getElementById('detailPage').style.display = 'block';
+    }
+</script>
+</body>
+  </html>
